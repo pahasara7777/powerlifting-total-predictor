@@ -139,7 +139,8 @@ document.querySelector(".tabs").addEventListener("click", e => {
   $("#next").hidden = t !== "next"; $("#quick").hidden = t !== "quick";
 });
 
-fetch("/api/options").then(r => r.json()).then(o => { O = o; build(); });
+fetch("/api/options").then(r => { if (!r.ok) throw new Error("API error " + r.status); return r.json(); }).then(o => { O = o; build(); })
+  .catch(x => { $("#tiles").innerHTML = `<div class="err">Could not load the model (${x.message}). Open /api/options to see the error.</div>`; });
 </script>
 </body>
 </html>
